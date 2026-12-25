@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dra. Andrea Alarcon Lindemberg · Médico general a domicilio en Chorrillos</title>
-<meta name="description" content="Consulta de medicina general en tu casa, en Chorrillos y alrededores. Agenda la visita de la Dra. Andrea Alarcon Lindemberg por WhatsApp.">
+<meta name="description" content="Consulta de medicina general en tu casa, en Chorrillos y alrededores. Evaluación por fiebre y sospecha de dengue. Agenda la visita de la Dra. Andrea Alarcon Lindemberg por WhatsApp.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,6 +212,31 @@ section.block{padding:clamp(72px,11vh,128px) 0}
 .js .zone .big span{clip-path:inset(0 100% 0 0);transition:clip-path 1100ms var(--ease-in-out)}
 .js .zone .big.in span{clip-path:inset(0 0 0 0)}
 
+/* dengue */
+.dengue{background:var(--paper-2)}
+.den-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:start}
+.den-grid h3{margin-bottom:14px}
+.tests{list-style:none;border-top:1px solid var(--ink)}
+.tests li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.tests .when{font:500 1.05rem/1.25 var(--serif);color:var(--pen)}
+.tests b{display:block;font-weight:600;margin-bottom:2px}
+.tests p{color:var(--ink-2);font-size:.96rem}
+.den-note{margin-top:18px;font-size:.92rem;color:var(--ink-2);max-width:56ch}
+.checks{list-style:none;display:grid;gap:12px;margin-bottom:28px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks svg{width:20px;height:20px;color:var(--pen);flex:none;margin-top:3px}
+.no-meds{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:20px 22px;margin-bottom:24px}
+.no-meds b{display:block;font:500 1.15rem/1.25 var(--serif);margin-bottom:6px}
+.no-meds p{color:var(--ink-2);font-size:.95rem}
+.alarm{margin-top:clamp(36px,5vh,56px);background:var(--seal-tint);border:1px solid #F4C9BE;border-radius:var(--r);padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2.5vw,28px)}
+.alarm svg{width:40px;height:40px;color:var(--seal)}
+.alarm h3{margin-bottom:8px}
+.alarm p,.alarm li{color:#6B3528}
+.alarm ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.alarm li{border:1px solid #F4C9BE;background:var(--sheet);border-radius:999px;padding:6px 14px;font-size:.93rem}
+@media (max-width:860px){.den-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.tests li{grid-template-columns:1fr;gap:4px}.alarm{grid-template-columns:1fr}}
+
 /* emergencia */
 .urgent{background:var(--seal-tint);border:1px solid #F4C9BE;border-radius:var(--r);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,40px);align-items:center}
 .urgent svg{width:46px;height:46px;color:var(--seal)}
@@ -328,6 +353,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
       <ul>
         <li><a class="ul" href="#servicios">Servicios</a></li>
         <li><a class="ul" href="#como">Cómo funciona</a></li>
+        <li><a class="ul" href="#dengue">Dengue</a></li>
         <li><a class="ul" href="#zona">Zona</a></li>
         <li><a class="ul" href="#preguntas">Preguntas</a></li>
       </ul>
@@ -435,6 +461,50 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     </div>
   </section>
 
+  <section class="block dengue" id="dengue" aria-labelledby="h-dengue">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 id="h-dengue">¿Fiebre alta? Descarta el <em>dengue</em></h2>
+        <p>Fiebre de golpe, dolor detrás de los ojos, dolor de cabeza, de músculos y articulaciones. Si tienes estos síntomas, la doctora te evalúa en casa y te dice qué prueba hacer según los días que llevas con fiebre.</p>
+      </div>
+      <div class="den-grid">
+        <div>
+          <h3>Cómo se hace el descarte</h3>
+          <ol class="tests">
+            <li><span class="when">Días 1 a 5 de fiebre</span><div><b>Prueba NS1 o PCR</b><p>Buscan el virus en la sangre. Son las indicadas en los primeros días.</p></div></li>
+            <li><span class="when">Desde el día 5 o 6</span><div><b>Prueba de anticuerpos IgM</b><p>Detecta las defensas que el cuerpo produce contra el dengue.</p></div></li>
+            <li><span class="when">Durante la enfermedad</span><div><b>Hemograma</b><p>Muestra plaquetas y hematocrito, y sirve para vigilar cómo evoluciona.</p></div></li>
+          </ol>
+          <p class="den-note">Son análisis de sangre que se hacen en un laboratorio o centro de salud. Un resultado negativo en los primeros días no siempre descarta el dengue: por eso conviene que un médico interprete el resultado junto con los síntomas.</p>
+        </div>
+        <div>
+          <h3>Qué hace la doctora en la visita</h3>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Evalúa los síntomas y revisa si hay signos de alarma.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te indica qué prueba pedir y cuándo hacerla.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te explica cómo hidratarte y qué tomar para la fiebre.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sigue la evolución por WhatsApp, sobre todo cuando baja la fiebre.</li>
+          </ul>
+          <div class="no-meds">
+            <b>Mientras tanto, no te automediques</b>
+            <p>Con sospecha de dengue no tomes ibuprofeno, aspirina, naproxeno, diclofenaco, corticoides (como dexametasona o prednisona) ni ivermectina. Toma abundante líquido y consulta antes de tomar cualquier medicamento.</p>
+          </div>
+          <a class="btn" href="#agendar" data-motivo="Sospecha de dengue: fiebre desde hace __ días"><svg aria-hidden="true"><use href="#i-chat"/></svg>Consultar por sospecha de dengue</a>
+        </div>
+      </div>
+      <div class="alarm" role="note">
+        <svg aria-hidden="true"><use href="#i-alert"/></svg>
+        <div>
+          <h3>Signos de alarma: ve a emergencia de inmediato</h3>
+          <ul>
+            <li>Dolor de barriga intenso y continuo</li><li>Vómitos que no paran</li><li>Sangrado de encías o nariz</li><li>Somnolencia o irritabilidad</li><li>Decaimiento marcado</li>
+          </ul>
+          <p>Ojo: el momento de más riesgo suele llegar cuando la fiebre empieza a bajar. Si aparece cualquiera de estas señales, no esperes la visita: acude a emergencia o llama al 106.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block zone" id="zona" aria-labelledby="h-zona">
     <div class="wrap">
       <p class="big" aria-hidden="true"><span>Chorrillos</span></p>
@@ -471,6 +541,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
         <details><summary>¿Atiende a niños?<i aria-hidden="true"></i></summary><p>Sí, atiende a toda la familia. Para bebés muy pequeños o casos complejos te puede recomendar un pediatra.</p></details>
         <details data-assumed><summary>¿Cómo se paga la consulta?<i aria-hidden="true"></i></summary><p>La consulta a domicilio es desde S/ 30. Pagas con Yape, Plin, transferencia o efectivo al terminar la visita. El monto exacto se confirma por WhatsApp antes de que llegue, según la zona y el tipo de atención.</p></details>
         <details><summary>¿Deja receta y descanso médico?<i aria-hidden="true"></i></summary><p>Sí. Al final de la consulta te deja la receta firmada y, si corresponde, el descanso médico o certificado.</p></details>
+        <details><summary>¿La doctora puede descartar dengue en la visita?<i aria-hidden="true"></i></summary><p>Evalúa los síntomas y revisa si hay signos de alarma. La confirmación se hace con un análisis de sangre: NS1 o PCR en los primeros días de fiebre, o IgM a partir del día 5 o 6. Ella te indica cuál pedir y te ayuda a interpretar el resultado.</p></details>
         <details><summary>¿Y si el caso necesita exámenes o una clínica?<i aria-hidden="true"></i></summary><p>La doctora te explica qué exámenes pedir y a dónde ir. Si ve señales de alarma, te indica acudir a emergencia de inmediato.</p></details>
       </div>
     </div>
@@ -596,6 +667,10 @@ document.getElementById("copy").addEventListener("click", async e => {
   catch { b.textContent = "No se pudo copiar"; }
   setTimeout(() => b.textContent = "Copiar mensaje", 1800);
 });
+document.querySelectorAll("[data-motivo]").forEach(a => a.addEventListener("click", () => {
+  const m = document.getElementById("f-motivo");
+  if (m && !m.value.trim()) m.value = a.dataset.motivo;
+}));
 </script>
 </body>
 </html>
