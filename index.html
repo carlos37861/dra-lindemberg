@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dra. Andrea Alarcon Lindemberg · Médico general a domicilio en Chorrillos</title>
 <meta name="description" content="Consulta de medicina general en tu casa, en Chorrillos y alrededores. Evaluación por fiebre y sospecha de dengue. Agenda la visita de la Dra. Andrea Alarcon Lindemberg por WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23fff'/%3E%3Ccircle cx='24' cy='4.6' r='2' fill='%230F7C86'/%3E%3Ccircle cx='40' cy='4.6' r='2' fill='%230F7C86'/%3E%3Cpath d='M24 5.5c0 6 3 9.5 8 10M40 5.5c0 6-3 9.5-8 10M32 15.5C17 15.5 8.5 26 8.5 37.5 8.5 50 19 59.5 32.5 59.5 44 59.5 52 53 54.6 45.2' fill='none' stroke='%230F7C86' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='55.2' cy='39.6' r='6' fill='%23E2725B'/%3E%3Ctext x='31' y='46' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='23' fill='%2312343B'%3EDL%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +67,7 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper
 header.scrolled{border-bottom-color:var(--rule)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark .logo{width:46px;height:46px;flex:none}
 .mark .rp{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--seal);display:grid;place-items:center;color:var(--seal-ink);font:italic 500 17px/1 var(--serif)}
 .mark b{font:500 1.18rem/1.1 var(--serif);letter-spacing:-.01em;display:block}
 .mark small{font-size:.8rem;color:var(--ink-2);display:block;line-height:1.3}
@@ -232,7 +234,7 @@ section.block{padding:clamp(72px,11vh,128px) 0}
 .promo-bar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 0;text-align:center}
 .promo-bar b{color:#FFD2C6}
 .promo-bar u{text-underline-offset:.2em}
-@media (max-width:860px){.den-promo{grid-template-columns:1fr}}
+@media (max-width:860px){.den-promo{grid-template-columns:1fr}.den-photo{order:2}}
 .den-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:start}
 .den-grid h3{margin-bottom:14px}
 .tests{list-style:none;border-top:1px solid var(--ink)}
@@ -255,6 +257,22 @@ section.block{padding:clamp(72px,11vh,128px) 0}
 .alarm li{border:1px solid #F4C9BE;background:var(--sheet);border-radius:999px;padding:6px 14px;font-size:.93rem}
 @media (max-width:860px){.den-grid{grid-template-columns:1fr}}
 @media (max-width:520px){.tests li{grid-template-columns:1fr;gap:4px}.alarm{grid-template-columns:1fr}}
+
+/* zancudo */
+.mosq{position:fixed;left:0;top:0;z-index:90;width:72px;height:48px;pointer-events:auto;will-change:transform;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.mosq[hidden]{display:none}
+.mosq svg{width:100%;height:100%;overflow:visible}
+.mosq .wing{transform-origin:33px 16px;animation:flap 45ms linear infinite alternate}
+.mosq .w2{animation-delay:-22ms}
+@keyframes flap{from{transform:rotate(-34deg) scaleY(1)}to{transform:rotate(18deg) scaleY(.55)}}
+.mosq.landed{position:absolute;left:0;top:0;transform:none!important;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.mosq.landed .wing{animation:rest 3.2s ease-in-out infinite}
+.mosq.landed .w1{transform:rotate(8deg) translate(2px,5px)}
+@keyframes rest{0%,86%,100%{transform:rotate(8deg) translate(2px,5px)}90%,94%{transform:rotate(-24deg) translate(0,0)}}
+.land{position:relative;display:inline-block;width:48px;height:32px;vertical-align:middle;flex:none}
+.land-em{position:relative}
+#land-h2{position:absolute;right:-40px;top:-26px;width:60px;height:40px}
+#land-eye{margin:-10px -6px -10px 2px}
 
 /* emergencia */
 .urgent{background:var(--seal-tint);border:1px solid #F4C9BE;border-radius:var(--r);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,40px);align-items:center}
@@ -351,6 +369,13 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.2v.01"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="logo-dl" viewBox="0 0 64 64">
+      <circle cx="24" cy="4.6" r="2" fill="#0F7C86"/><circle cx="40" cy="4.6" r="2" fill="#0F7C86"/>
+      <path d="M24 5.5c0 6 3 9.5 8 10M40 5.5c0 6-3 9.5-8 10" fill="none" stroke="#0F7C86" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M32 15.5C17 15.5 8.5 26 8.5 37.5 8.5 50 19 59.5 32.5 59.5 44 59.5 52 53 54.6 45.2" fill="none" stroke="#0F7C86" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="55.2" cy="39.6" r="6" fill="#E2725B"/><circle cx="55.2" cy="39.6" r="2.6" fill="none" stroke="#fff" stroke-width="1.3"/>
+      <text x="31" y="46" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-weight="500" font-size="23" letter-spacing="-1" fill="#12343B">DL</text>
+    </symbol>
     <symbol id="seal" viewBox="0 0 140 140">
       <defs><path id="ring" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
       <circle cx="70" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="3"/>
@@ -365,14 +390,14 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <header id="top">
   <div class="wrap bar">
     <a class="mark" href="#top" aria-label="Dra. Andrea Alarcon Lindemberg, inicio">
-      <span class="rp" aria-hidden="true">Rp</span>
+      <svg class="logo" aria-hidden="true"><use href="#logo-dl"/></svg>
       <span><b>Dra. Andrea Alarcon Lindemberg</b><small>Médico general · CMP 110911</small></span>
     </a>
     <nav aria-label="Secciones">
       <ul>
+        <li><a class="ul" href="#dengue">Dengue</a></li>
         <li><a class="ul" href="#servicios">Servicios</a></li>
         <li><a class="ul" href="#como">Cómo funciona</a></li>
-        <li><a class="ul" href="#dengue">Dengue</a></li>
         <li><a class="ul" href="#zona">Zona</a></li>
         <li><a class="ul" href="#preguntas">Preguntas</a></li>
       </ul>
@@ -382,7 +407,24 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </header>
 
 <main id="main">
-<a class="promo-bar" href="#dengue"><div class="wrap"><span aria-hidden="true">🦟</span><span><b>Temporada de dengue:</b> evaluación a domicilio desde S/ 20 · <u>Ver más</u></span></div></a>
+<a id="zancudo" class="mosq" href="#dengue" aria-label="Ir a la sección de dengue" hidden>
+  <svg viewBox="0 0 60 40" aria-hidden="true">
+    <g class="legs" fill="none" stroke-linecap="round">
+      <path d="M33 21 28 30 22 38M35 22 34 31 31 39M37 21 42 29 50 36M31 20 22 26 12 30M33 21 26 33 18 39M36 22 40 31 44 39" stroke="#1c1c1c" stroke-width="1"/>
+      <path d="M33 21 28 30 22 38M35 22 34 31 31 39M37 21 42 29 50 36M31 20 22 26 12 30M33 21 26 33 18 39M36 22 40 31 44 39" stroke="#fff" stroke-width="1" stroke-dasharray="1.3 2.6"/>
+    </g>
+    <path d="M44.5 19.6 58.5 22.4" stroke="#1c1c1c" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M43 17.5l5-5M43.5 18l6-3" stroke="#1c1c1c" stroke-width=".7" stroke-linecap="round"/>
+    <ellipse cx="20" cy="21" rx="12.5" ry="3.8" fill="#1d1d1d" transform="rotate(6 20 21)"/>
+    <path d="M12 18.6v4.6M16 18.2v5.4M20 18.2v5.6M24 18.6v5.2" stroke="#e9e9e9" stroke-width=".9"/>
+    <ellipse cx="34" cy="18.5" rx="6.4" ry="4.8" fill="#222"/>
+    <path d="M31.5 15.5c1.5 2 1.5 4 0 6M36.5 15.5c-1.5 2-1.5 4 0 6" fill="none" stroke="#f4f4f4" stroke-width=".8"/>
+    <circle cx="42" cy="18.6" r="3.2" fill="#1a1a1a"/>
+    <g class="wing w1"><ellipse cx="24" cy="10" rx="12" ry="4" fill="rgba(205,225,232,.55)" stroke="rgba(90,110,120,.6)" stroke-width=".6" transform="rotate(-14 24 10)"/></g>
+    <g class="wing w2"><ellipse cx="25" cy="12" rx="11" ry="3.4" fill="rgba(205,225,232,.45)" stroke="rgba(90,110,120,.5)" stroke-width=".6" transform="rotate(-6 25 12)"/></g>
+  </svg>
+</a>
+<a class="promo-bar" href="#dengue"><div class="wrap"><span class="land" id="land-bar" aria-hidden="true"></span><span><b>Temporada de dengue:</b> evaluación a domicilio desde S/ 20 · <u>Ver más</u></span></div></a>
   <section class="hero" aria-labelledby="h-hero">
     <div class="wrap">
       <div data-enter>
@@ -421,6 +463,66 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
         </div>
         <svg class="seal stamp"><use href="#seal"/></svg>
       </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block dengue" id="dengue" aria-labelledby="h-dengue">
+    <div class="wrap">
+      <div class="den-promo">
+        <figure class="den-photo">
+          <img src="https://en.wikipedia.org/wiki/Special:FilePath/Aedes_aegypti_CDC-Gathany.jpg?width=900" alt="Zancudo Aedes aegypti, transmisor del dengue, posado sobre la piel" width="700" height="470" loading="lazy" onerror="this.closest('figure').classList.add('noimg')">
+          <figcaption>Aedes aegypti: el zancudo que transmite el dengue. Foto: CDC / James Gathany</figcaption>
+        </figure>
+        <div class="den-copy">
+          <span class="eyebrow">Temporada de dengue en Lima<span class="land" id="land-eye" aria-hidden="true"></span></span>
+          <h2 id="h-dengue">¿Fiebre alta? Descarta el <em class="land-em">dengue</em> sin salir de casa</h2>
+          <p>Fiebre de golpe, dolor detrás de los ojos, dolor de cabeza, de músculos y articulaciones. La doctora te evalúa en casa, revisa los signos de alarma y te dice qué prueba hacer según los días que llevas con fiebre.</p>
+          <div class="den-offer"><span>Evaluación a domicilio desde</span><b>S/ 20</b></div>
+          <div class="actions">
+            <a class="btn" href="#agendar" data-motivo="Sospecha de dengue: fiebre desde hace __ días"><svg aria-hidden="true"><use href="#i-chat"/></svg>Agendar evaluación</a>
+            <a class="btn ghost" href="#den-alarma">Ver signos de alarma</a>
+          </div>
+        </div>
+      </div>
+      <div class="den-grid">
+        <div>
+          <h3>Cómo se hace el descarte</h3>
+          <ol class="tests">
+            <li><span class="when">Días 1 a 5 de fiebre</span><div><b>Prueba NS1 o PCR</b><p>Buscan el virus en la sangre. Son las indicadas en los primeros días.</p></div></li>
+            <li><span class="when">Desde el día 5 o 6</span><div><b>Prueba de anticuerpos IgM</b><p>Detecta las defensas que el cuerpo produce contra el dengue.</p></div></li>
+            <li><span class="when">Durante la enfermedad</span><div><b>Hemograma</b><p>Muestra plaquetas y hematocrito, y sirve para vigilar cómo evoluciona.</p></div></li>
+          </ol>
+          <p class="den-note">Son análisis de sangre que se hacen en un laboratorio o centro de salud. Un resultado negativo en los primeros días no siempre descarta el dengue: por eso conviene que un médico interprete el resultado junto con los síntomas.</p>
+        </div>
+        <div>
+          <h3>Qué hace la doctora en la visita</h3>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Evalúa los síntomas y revisa si hay signos de alarma.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te indica qué prueba pedir y cuándo hacerla.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te explica cómo hidratarte y qué tomar para la fiebre.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sigue la evolución por WhatsApp, sobre todo cuando baja la fiebre.</li>
+          </ul>
+          <div class="no-meds">
+            <b>Protege tu casa del zancudo</b>
+            <p>Tapa los baldes y tanques con agua, cambia el agua de floreros y bebederos cada pocos días, bota las llantas y botellas que junten agua, y usa repelente y mosquitero.</p>
+          </div>
+          <div class="no-meds">
+            <b>Mientras tanto, no te automediques</b>
+            <p>Con sospecha de dengue no tomes ibuprofeno, aspirina, naproxeno, diclofenaco, corticoides (como dexametasona o prednisona) ni ivermectina. Toma abundante líquido y consulta antes de tomar cualquier medicamento.</p>
+          </div>
+          <a class="btn" href="#agendar" data-motivo="Sospecha de dengue: fiebre desde hace __ días"><svg aria-hidden="true"><use href="#i-chat"/></svg>Consultar por sospecha de dengue</a>
+        </div>
+      </div>
+      <div class="alarm" id="den-alarma" role="note">
+        <svg aria-hidden="true"><use href="#i-alert"/></svg>
+        <div>
+          <h3>Signos de alarma: ve a emergencia de inmediato</h3>
+          <ul>
+            <li>Dolor de barriga intenso y continuo</li><li>Vómitos que no paran</li><li>Sangrado de encías o nariz</li><li>Somnolencia o irritabilidad</li><li>Decaimiento marcado</li>
+          </ul>
+          <p>Ojo: el momento de más riesgo suele llegar cuando la fiebre empieza a bajar. Si aparece cualquiera de estas señales, no esperes la visita: acude a emergencia o llama al 106.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -478,66 +580,6 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
         <li><div class="dot" aria-hidden="true"></div><h3>Consulta en casa</h3><p>Llega con su maletín, examina al paciente y explica el diagnóstico sin apuros.</p></li>
         <li><div class="dot" aria-hidden="true"></div><h3>Receta y seguimiento</h3><p>Te deja la receta y sigue la evolución por WhatsApp en los días siguientes.</p></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="block dengue" id="dengue" aria-labelledby="h-dengue">
-    <div class="wrap">
-      <div class="den-promo">
-        <figure class="den-photo">
-          <img src="https://en.wikipedia.org/wiki/Special:FilePath/Aedes_aegypti_CDC-Gathany.jpg?width=900" alt="Zancudo Aedes aegypti, transmisor del dengue, posado sobre la piel" width="700" height="470" loading="lazy" onerror="this.closest('figure').classList.add('noimg')">
-          <figcaption>Aedes aegypti: el zancudo que transmite el dengue. Foto: CDC / James Gathany</figcaption>
-        </figure>
-        <div class="den-copy">
-          <span class="eyebrow">Temporada de dengue en Lima</span>
-          <h2 id="h-dengue">¿Fiebre alta? Descarta el <em>dengue</em> sin salir de casa</h2>
-          <p>Fiebre de golpe, dolor detrás de los ojos, dolor de cabeza, de músculos y articulaciones. La doctora te evalúa en casa, revisa los signos de alarma y te dice qué prueba hacer según los días que llevas con fiebre.</p>
-          <div class="den-offer"><span>Evaluación a domicilio desde</span><b>S/ 20</b></div>
-          <div class="actions">
-            <a class="btn" href="#agendar" data-motivo="Sospecha de dengue: fiebre desde hace __ días"><svg aria-hidden="true"><use href="#i-chat"/></svg>Agendar evaluación</a>
-            <a class="btn ghost" href="#den-alarma">Ver signos de alarma</a>
-          </div>
-        </div>
-      </div>
-      <div class="den-grid">
-        <div>
-          <h3>Cómo se hace el descarte</h3>
-          <ol class="tests">
-            <li><span class="when">Días 1 a 5 de fiebre</span><div><b>Prueba NS1 o PCR</b><p>Buscan el virus en la sangre. Son las indicadas en los primeros días.</p></div></li>
-            <li><span class="when">Desde el día 5 o 6</span><div><b>Prueba de anticuerpos IgM</b><p>Detecta las defensas que el cuerpo produce contra el dengue.</p></div></li>
-            <li><span class="when">Durante la enfermedad</span><div><b>Hemograma</b><p>Muestra plaquetas y hematocrito, y sirve para vigilar cómo evoluciona.</p></div></li>
-          </ol>
-          <p class="den-note">Son análisis de sangre que se hacen en un laboratorio o centro de salud. Un resultado negativo en los primeros días no siempre descarta el dengue: por eso conviene que un médico interprete el resultado junto con los síntomas.</p>
-        </div>
-        <div>
-          <h3>Qué hace la doctora en la visita</h3>
-          <ul class="checks">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Evalúa los síntomas y revisa si hay signos de alarma.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te indica qué prueba pedir y cuándo hacerla.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te explica cómo hidratarte y qué tomar para la fiebre.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sigue la evolución por WhatsApp, sobre todo cuando baja la fiebre.</li>
-          </ul>
-          <div class="no-meds">
-            <b>Protege tu casa del zancudo</b>
-            <p>Tapa los baldes y tanques con agua, cambia el agua de floreros y bebederos cada pocos días, bota las llantas y botellas que junten agua, y usa repelente y mosquitero.</p>
-          </div>
-          <div class="no-meds">
-            <b>Mientras tanto, no te automediques</b>
-            <p>Con sospecha de dengue no tomes ibuprofeno, aspirina, naproxeno, diclofenaco, corticoides (como dexametasona o prednisona) ni ivermectina. Toma abundante líquido y consulta antes de tomar cualquier medicamento.</p>
-          </div>
-          <a class="btn" href="#agendar" data-motivo="Sospecha de dengue: fiebre desde hace __ días"><svg aria-hidden="true"><use href="#i-chat"/></svg>Consultar por sospecha de dengue</a>
-        </div>
-      </div>
-      <div class="alarm" id="den-alarma" role="note">
-        <svg aria-hidden="true"><use href="#i-alert"/></svg>
-        <div>
-          <h3>Signos de alarma: ve a emergencia de inmediato</h3>
-          <ul>
-            <li>Dolor de barriga intenso y continuo</li><li>Vómitos que no paran</li><li>Sangrado de encías o nariz</li><li>Somnolencia o irritabilidad</li><li>Decaimiento marcado</li>
-          </ul>
-          <p>Ojo: el momento de más riesgo suele llegar cuando la fiebre empieza a bajar. Si aparece cualquiera de estas señales, no esperes la visita: acude a emergencia o llama al 106.</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -637,7 +679,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <footer>
   <div class="wrap">
     <a class="mark" href="#top" aria-label="Volver arriba">
-      <span class="rp" aria-hidden="true">Rp</span>
+      <svg class="logo" aria-hidden="true"><use href="#logo-dl"/></svg>
       <span><b>Dra. Andrea Alarcon Lindemberg</b><small>Médico general a domicilio · Chorrillos, Lima</small></span>
     </a>
     <p>Andrea Alejandra Alarcon Lindemberg · CMP 110911<br>WhatsApp <a class="ul" href="https://wa.me/51979322075" target="_blank" rel="noopener">979 322 075</a> · Ante una emergencia, llama al SAMU 106.</p>
@@ -707,6 +749,50 @@ document.querySelectorAll("[data-motivo]").forEach(a => a.addEventListener("clic
   const m = document.getElementById("f-motivo");
   if (m && !m.value.trim()) m.value = a.dataset.motivo;
 }));
+(() => {
+  const el = document.getElementById("zancudo");
+  if (!el) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const land = (m, spot) => { m.classList.add("landed"); m.style.transform = ""; spot.appendChild(m); };
+  const clone = () => { const c = el.cloneNode(true); c.removeAttribute("id"); document.body.appendChild(c); return c; };
+
+  function fly(m, spot, from, dur) {
+    m.hidden = false;
+    const vw = innerWidth, vh = innerHeight, r = Math.random;
+    const c1 = { x: vw * (.2 + r() * .6), y: vh * (.2 + r() * .6) };
+    const c2 = { x: vw * (.1 + r() * .8), y: vh * (.1 + r() * .5) };
+    const t0 = performance.now();
+    let prev = from, ang = 0;
+    const bez = (a, b, c, d, t) => { const u = 1 - t; return u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d; };
+    function step(now) {
+      const raw = Math.min(1, (now - t0) / dur);
+      const t = raw < .5 ? 2*raw*raw : 1 - Math.pow(-2*raw + 2, 2) / 2;
+      const b = spot.getBoundingClientRect();
+      const end = { x: b.left + b.width/2 - 36, y: b.top + b.height/2 - 24 };
+      let x = bez(from.x, c1.x, c2.x, end.x, t), y = bez(from.y, c1.y, c2.y, end.y, t);
+      const fade = Math.pow(1 - raw, 1.4);
+      x += Math.sin(raw * 31) * 26 * fade; y += Math.cos(raw * 23) * 22 * fade;
+      const dx = x - prev.x, dy = y - prev.y;
+      if (Math.hypot(dx, dy) > .5) ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      const left = Math.abs(ang) > 90;
+      const rot = raw > .92 ? ang * (1 - (raw - .92) / .08) : ang;
+      m.style.transform = `translate(${x}px,${y}px) rotate(${left && raw <= .92 ? rot + 180 : rot}deg) scaleX(${left && raw <= .92 ? -1 : 1})`;
+      prev = { x, y };
+      if (raw < 1) requestAnimationFrame(step); else land(m, spot);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const bar = document.getElementById("land-bar"), h2 = document.getElementById("land-eye");
+  if (reduce) { el.hidden = false; land(el, bar); const c = clone(); c.hidden = false; land(c, h2); return; }
+  setTimeout(() => fly(el, bar, { x: innerWidth + 60, y: innerHeight * .7 }, 3400), 900);
+  let done = false;
+  new IntersectionObserver((es, o) => {
+    if (done || !es[0].isIntersecting) return;
+    done = true; o.disconnect();
+    fly(clone(), h2, { x: -70, y: innerHeight * (.3 + Math.random() * .4) }, 2800);
+  }, { threshold: 1 }).observe(document.getElementById("h-dengue"));
+})();
 </script>
 </body>
 </html>
