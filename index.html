@@ -274,6 +274,18 @@ section.block{padding:clamp(72px,11vh,128px) 0}
 #land-h2{position:absolute;right:-40px;top:-26px;width:60px;height:40px}
 #land-eye{margin:-10px -6px -10px 2px}
 
+#land-bar{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#fff 0 58%,#FDEFEB 70%,transparent 72%);margin:-6px 4px -6px 0}
+#land-bar::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #FFB4A2;animation:ring 1.8s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+#land-bar .mosq.landed{inset:4px -2px;width:auto;height:auto}
+#land-bar .mosq.landed svg{animation:fidget 2.6s ease-in-out infinite}
+#land-bar .mosq.landed .wing{animation:buzz 2.6s linear infinite}
+@keyframes fidget{0%,100%{transform:translate(0,0) rotate(0)}12%{transform:translate(2px,-3px) rotate(-8deg)}24%{transform:translate(-1px,0) rotate(4deg)}36%{transform:translate(0,0) rotate(0)}60%{transform:translate(1px,-1px) rotate(-3deg)}72%{transform:translate(0,0) rotate(0)}}
+@keyframes buzz{0%,8%{transform:rotate(-30deg) scaleY(.7)}4%,12%{transform:rotate(14deg) scaleY(.6)}16%,100%{transform:rotate(8deg) translate(2px,5px)}}
+.promo-bar u{display:inline-block;text-decoration:none;background:var(--seal);color:#fff;font-weight:700;border-radius:999px;padding:4px 12px;margin-left:4px;animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.08)}90%{transform:scale(.98)}}
+@media (hover:hover) and (pointer:fine){.promo-bar:hover u{background:var(--seal-ink)}}
+
 /* emergencia */
 .urgent{background:var(--seal-tint);border:1px solid #F4C9BE;border-radius:var(--r);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,40px);align-items:center}
 .urgent svg{width:46px;height:46px;color:var(--seal)}
@@ -424,7 +436,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     <g class="wing w2"><ellipse cx="25" cy="12" rx="11" ry="3.4" fill="rgba(205,225,232,.45)" stroke="rgba(90,110,120,.5)" stroke-width=".6" transform="rotate(-6 25 12)"/></g>
   </svg>
 </a>
-<a class="promo-bar" href="#dengue"><div class="wrap"><span class="land" id="land-bar" aria-hidden="true"></span><span><b>Temporada de dengue:</b> evaluación a domicilio desde S/ 20 · <u>Ver más</u></span></div></a>
+<a class="promo-bar" href="#dengue"><div class="wrap"><span class="land" id="land-bar" aria-hidden="true"></span><span><b>Temporada de dengue:</b> evaluación a domicilio desde S/ 20 · <u>Ver más →</u></span></div></a>
   <section class="hero" aria-labelledby="h-hero">
     <div class="wrap">
       <div data-enter>
