@@ -766,7 +766,8 @@ document.querySelectorAll("[data-motivo]").forEach(a => a.addEventListener("clic
   if (!el) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const land = (m, spot) => { m.classList.add("landed"); m.style.transform = ""; spot.appendChild(m); };
-  const clone = () => { const c = el.cloneNode(true); c.removeAttribute("id"); document.body.appendChild(c); return c; };
+  const tpl = el.cloneNode(true);
+  const clone = () => { const c = tpl.cloneNode(true); c.removeAttribute("id"); c.classList.remove("landed"); c.removeAttribute("style"); document.body.appendChild(c); return c; };
 
   function fly(m, spot, from, dur) {
     m.hidden = false;
