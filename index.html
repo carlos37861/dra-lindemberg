@@ -245,6 +245,7 @@ section.block{padding:clamp(72px,11vh,128px) 0}
 .den-note{margin-top:18px;font-size:.92rem;color:var(--ink-2);max-width:56ch}
 .checks{list-style:none;display:grid;gap:12px;margin-bottom:28px}
 .checks li{display:flex;gap:10px;align-items:flex-start}
+.checks b{font-weight:600;color:var(--ink)}
 .checks svg{width:20px;height:20px;color:var(--pen);flex:none;margin-top:3px}
 .no-meds{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:20px 22px;margin-bottom:24px}
 .no-meds b{display:block;font:500 1.15rem/1.25 var(--serif);margin-bottom:6px}
@@ -488,8 +489,8 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
         </figure>
         <div class="den-copy">
           <span class="eyebrow">Temporada de dengue en Lima<span class="land" id="land-eye" aria-hidden="true"></span></span>
-          <h2 id="h-dengue">¿Sospechas de <em class="land-em">dengue</em>? Evaluación médica sin salir de casa</h2>
-          <p>Fiebre de golpe, dolor detrás de los ojos, dolor de cabeza, de músculos y articulaciones. La doctora te evalúa en casa, revisa los signos de alarma y te indica el análisis de laboratorio que corresponde según los días que llevas con fiebre.</p>
+          <h2 id="h-dengue">¿Sospechas de <em class="land-em">dengue</em>? La doctora te evalúa en casa</h2>
+          <p>Fiebre de golpe, dolor detrás de los ojos, dolor de cabeza, de músculos y articulaciones. Sin salir con fiebre a una sala de espera: la doctora va a tu casa, revisa los signos de alarma y te indica el análisis de laboratorio que corresponde según los días que llevas con fiebre. Luego revisa el resultado contigo por WhatsApp.</p>
           <div class="den-offer"><span>Evaluación a domicilio desde</span><b>S/ 20</b></div>
           <div class="actions">
             <a class="btn" href="#agendar" data-motivo="Sospecha de dengue: fiebre desde hace __ días"><svg aria-hidden="true"><use href="#i-chat"/></svg>Agendar evaluación</a>
@@ -508,12 +509,12 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
           <p class="den-note">El dengue solo se confirma o descarta con análisis de sangre en un laboratorio o centro de salud; el examen en casa no basta para descartarlo. Además, un resultado negativo en los primeros días no siempre lo descarta: por eso el médico interpreta el resultado junto con los síntomas.</p>
         </div>
         <div>
-          <h3>Qué hace la doctora en la visita</h3>
+          <h3>Cómo es la atención</h3>
           <ul class="checks">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Evalúa los síntomas y revisa si hay signos de alarma.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te indica qué análisis pedir y cuándo hacerlo. Mientras no tengas el resultado, el cuadro se maneja como posible dengue.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te explica cómo hidratarte y qué tomar para la fiebre.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sigue la evolución por WhatsApp, sobre todo cuando baja la fiebre.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Te evalúa en casa:</b> revisa los síntomas y los signos de alarma.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Te deja la orden</b> del análisis que corresponde (NS1, IgM o hemograma) y te explica cómo hidratarte y qué tomar para la fiebre.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Haces el análisis</b> en un laboratorio o centro de salud. Algunos laboratorios toman la muestra a domicilio.</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Le envías el resultado por WhatsApp:</b> ella lo interpreta, te dice cómo seguir y vigila la evolución, sobre todo cuando baja la fiebre.</span></li>
           </ul>
           <div class="no-meds">
             <b>Protege tu casa del zancudo</b>
