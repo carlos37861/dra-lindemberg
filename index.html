@@ -214,6 +214,25 @@ section.block{padding:clamp(72px,11vh,128px) 0}
 
 /* dengue */
 .dengue{background:var(--paper-2)}
+.den-promo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(48px,7vh,80px)}
+.den-photo{margin:0;position:relative}
+.den-photo img{width:100%;aspect-ratio:700/470;object-fit:cover;border-radius:var(--r);box-shadow:0 30px 60px -34px rgba(18,52,59,.55);background:var(--ink)}
+.den-photo figcaption{font-size:.8rem;color:var(--ink-2);margin-top:10px}
+.den-photo.noimg{display:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--seal-tint);color:var(--seal-ink);border:1px solid #F4C9BE;border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:700;letter-spacing:.01em;margin-bottom:18px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--seal);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.den-copy h2{margin-bottom:.4em}
+.den-copy h2 em{color:var(--seal-ink)}
+.den-copy p{color:var(--ink-2);max-width:52ch;margin-bottom:22px}
+.den-offer{display:inline-flex;align-items:baseline;gap:12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:24px}
+.den-offer span{font-size:.95rem;color:var(--ink-2)}
+.den-offer b{font:500 2.6rem/1 var(--serif);color:var(--pen);letter-spacing:-.02em}
+.promo-bar{display:block;background:var(--ink);color:var(--sheet);text-decoration:none;font-size:.92rem}
+.promo-bar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 0;text-align:center}
+.promo-bar b{color:#FFD2C6}
+.promo-bar u{text-underline-offset:.2em}
+@media (max-width:860px){.den-promo{grid-template-columns:1fr}}
 .den-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:start}
 .den-grid h3{margin-bottom:14px}
 .tests{list-style:none;border-top:1px solid var(--ink)}
@@ -363,6 +382,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 </header>
 
 <main id="main">
+<a class="promo-bar" href="#dengue"><div class="wrap"><span aria-hidden="true">🦟</span><span><b>Temporada de dengue:</b> evaluación a domicilio desde S/ 20 · <u>Ver más</u></span></div></a>
   <section class="hero" aria-labelledby="h-hero">
     <div class="wrap">
       <div data-enter>
@@ -463,9 +483,21 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 
   <section class="block dengue" id="dengue" aria-labelledby="h-dengue">
     <div class="wrap">
-      <div class="head-row">
-        <h2 id="h-dengue">¿Fiebre alta? Descarta el <em>dengue</em></h2>
-        <p>Fiebre de golpe, dolor detrás de los ojos, dolor de cabeza, de músculos y articulaciones. Si tienes estos síntomas, la doctora te evalúa en casa y te dice qué prueba hacer según los días que llevas con fiebre.</p>
+      <div class="den-promo">
+        <figure class="den-photo">
+          <img src="https://en.wikipedia.org/wiki/Special:FilePath/Aedes_aegypti_CDC-Gathany.jpg?width=900" alt="Zancudo Aedes aegypti, transmisor del dengue, posado sobre la piel" width="700" height="470" loading="lazy" onerror="this.closest('figure').classList.add('noimg')">
+          <figcaption>Aedes aegypti: el zancudo que transmite el dengue. Foto: CDC / James Gathany</figcaption>
+        </figure>
+        <div class="den-copy">
+          <span class="eyebrow">Temporada de dengue en Lima</span>
+          <h2 id="h-dengue">¿Fiebre alta? Descarta el <em>dengue</em> sin salir de casa</h2>
+          <p>Fiebre de golpe, dolor detrás de los ojos, dolor de cabeza, de músculos y articulaciones. La doctora te evalúa en casa, revisa los signos de alarma y te dice qué prueba hacer según los días que llevas con fiebre.</p>
+          <div class="den-offer"><span>Evaluación a domicilio desde</span><b>S/ 20</b></div>
+          <div class="actions">
+            <a class="btn" href="#agendar" data-motivo="Sospecha de dengue: fiebre desde hace __ días"><svg aria-hidden="true"><use href="#i-chat"/></svg>Agendar evaluación</a>
+            <a class="btn ghost" href="#den-alarma">Ver signos de alarma</a>
+          </div>
+        </div>
       </div>
       <div class="den-grid">
         <div>
@@ -486,13 +518,17 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sigue la evolución por WhatsApp, sobre todo cuando baja la fiebre.</li>
           </ul>
           <div class="no-meds">
+            <b>Protege tu casa del zancudo</b>
+            <p>Tapa los baldes y tanques con agua, cambia el agua de floreros y bebederos cada pocos días, bota las llantas y botellas que junten agua, y usa repelente y mosquitero.</p>
+          </div>
+          <div class="no-meds">
             <b>Mientras tanto, no te automediques</b>
             <p>Con sospecha de dengue no tomes ibuprofeno, aspirina, naproxeno, diclofenaco, corticoides (como dexametasona o prednisona) ni ivermectina. Toma abundante líquido y consulta antes de tomar cualquier medicamento.</p>
           </div>
           <a class="btn" href="#agendar" data-motivo="Sospecha de dengue: fiebre desde hace __ días"><svg aria-hidden="true"><use href="#i-chat"/></svg>Consultar por sospecha de dengue</a>
         </div>
       </div>
-      <div class="alarm" role="note">
+      <div class="alarm" id="den-alarma" role="note">
         <svg aria-hidden="true"><use href="#i-alert"/></svg>
         <div>
           <h3>Signos de alarma: ve a emergencia de inmediato</h3>
